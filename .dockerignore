@@ -5,3 +5,10 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Secrets and local files - never put these in the image
+.env
+.git
+.vscode
+__pycache__/
+test.py

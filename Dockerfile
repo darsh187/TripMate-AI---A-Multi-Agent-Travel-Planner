@@ -5,7 +5,7 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-RUN apt-get update && apt-get intall -y \
+RUN apt-get update && apt-get install -y \
     build-essential \
     git \
     curl \
@@ -13,8 +13,8 @@ RUN apt-get update && apt-get intall -y \
 
 COPY requirements.txt .
 
-RUN pip intall --no-cache-dir --upgrade pip
-RUN pip intall --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
@@ -22,4 +22,5 @@ RUN mkdir -p uploads data
 
 EXPOSE 8000
 
-CMD ['uvicorn', "app:app", "--host", "0.0.0.0", "--port", "8000"]
+# Render gives the port in $PORT; fall back to 8000 when running locally
+CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}"]
